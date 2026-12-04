@@ -698,24 +698,6 @@
   border-radius: inherit;
 }
 
-.vizitka__stav {
-  margin: 20px 0 0;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-size: .9375rem;
-  color: rgba(243, 239, 232, .8);
-}
-
-.vizitka__tecka {
-  flex-shrink: 0;
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: #3ccf7a;
-  box-shadow: 0 0 0 4px rgba(60, 207, 122, .18);
-}
-
 @media (max-width: 900px) {
   .kontakt { grid-template-columns: 1fr; }
   .vizitka { position: static; }
