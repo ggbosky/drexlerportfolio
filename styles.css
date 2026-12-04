@@ -21,12 +21,11 @@
   /* Navigace sedí stejně daleko od horní hrany jako bílá karta hera. */
   --nav-top: clamp(10px, 1.5vh, 18px);
 
-  /* Tři písma jako na sportovní stránce novin: úzký plakátový grotesk
-     na titulky (Big Shoulders Display, stadionové tabule), zpravodajský
-     serif na úvodní věty (Newsreader) a Franklin na běžný text. */
+  /* Dvě písma jako na sportovní stránce novin: úzký plakátový grotesk
+     na titulky (Big Shoulders Display, stadionové tabule) a Franklin
+     na veškerý text. */
   --display: 'Big Shoulders Display', 'Arial Narrow', sans-serif;
   --hero-face: var(--display);
-  --serif: 'Newsreader', Georgia, serif;
   --text: 'Libre Franklin', 'Helvetica Neue', Arial, sans-serif;
 }
 
