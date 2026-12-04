@@ -131,7 +131,7 @@ if (portret) {
  * a navíc má pojistku, která po chvíli odkryje všechno.
  */
 const najizdi = [...document.querySelectorAll(
-  '.sekce__hlava, .manifest, .spoluprace, .osa li, .blok, .disciplin li, .formular, .vizitka'
+  '.sekce__hlava, .manifest, .osa li, .blok, .disciplin li, .formular, .vizitka'
 )];
 
 /* Nadpisy se neodkrývají posunem, ale odhrnutím masky zleva doprava. */

@@ -45,7 +45,7 @@
 .sekce--tmava .sekce__lede,
 .sekce--cervena .sekce__lede { color: rgba(243, 239, 232, .8); }
 
-/* O mně: jedna velká věta a výčet spoluprací ------------------------- */
+/* O mně: jedna velká věta ---------------------------------------------- */
 .manifest {
   margin: clamp(32px, 5vh, 56px) 0 0;
   max-width: 24ch;
@@ -59,34 +59,6 @@
 .manifest em {
   font-style: normal;
   color: var(--red-600);
-}
-
-/* Jména oddělená lomítky, zalamují se jako běžný text. */
-.spoluprace {
-  margin: clamp(40px, 6vh, 64px) 0 0;
-  padding-top: 18px;
-  border-top: 1px solid var(--rule);
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 6px 0;
-  font-size: clamp(1rem, 1.3vw, 1.125rem);
-  font-weight: 600;
-}
-
-.spoluprace span:not(.spoluprace__nadpis):not(:last-child)::after {
-  content: "/";
-  margin-inline: .6em;
-  font-weight: 400;
-  color: var(--ink-soft);
-}
-
-.spoluprace__nadpis {
-  margin-right: 1.25em;
-  font-size: .75rem;
-  letter-spacing: .08em;
-  text-transform: uppercase;
-  color: var(--ink-soft);
 }
 
 /* Časová osa --------------------------------------------------------- */
@@ -454,7 +426,14 @@
   .post__snimky img, .mrizka img, .znacky img { transition: none; }
 }
 
-/* Kanál Deníku Hokeje: avatar vedle nadpisu a odkaz na YouTube. */
+/* Úvod Deníku Hokeje: nadpis a popis vlevo, fakta vpravo. */
+.projekt {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: clamp(32px, 6vw, 96px);
+  align-items: end;
+}
+
 .kanal {
   display: flex;
   align-items: center;
@@ -469,34 +448,53 @@
   box-shadow: 0 0 0 3px var(--paper), 0 0 0 6px var(--red-500);
 }
 
-.kanal__odkaz {
-  margin-top: 22px;
+.fakta {
+  margin: 0;
+  border-top: 2px solid var(--ink);
+}
+
+.fakta div {
+  display: grid;
+  grid-template-columns: 7.5rem minmax(0, 1fr);
+  gap: 16px;
+  align-items: baseline;
+  padding-block: 14px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.fakta dt {
+  font-size: .75rem;
+  font-weight: 600;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.fakta dd {
+  margin: 0;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.fakta a {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  padding: 10px 18px 10px 14px;
-  border: 1px solid var(--rule);
-  border-radius: 999px;
-  background: transparent;
-  font-size: 14px;
-  font-weight: 600;
-  transition: background-color .3s ease, border-color .3s ease, color .3s ease;
+  gap: 4px;
+  text-decoration: underline;
+  text-decoration-color: var(--rule);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 4px;
+  transition: color .25s ease, text-decoration-color .25s ease;
 }
 
-.kanal__odkaz svg { width: 22px; height: 22px; color: var(--red-600); transition: color .3s ease; }
+.fakta a svg { width: 14px; height: 14px; }
 
-.kanal__pocet {
-  padding-left: 10px;
-  border-left: 1px solid var(--rule);
-  font-weight: 500;
-  color: var(--ink-soft);
-  transition: color .3s ease, border-color .3s ease;
+.fakta a:hover { color: var(--red-600); text-decoration-color: currentColor; }
+
+@media (max-width: 900px) {
+  .projekt { grid-template-columns: 1fr; }
 }
-
-.kanal__odkaz:hover { background: var(--red-600); border-color: var(--red-600); color: var(--paper); }
-
-.kanal__odkaz:hover svg,
-.kanal__odkaz:hover .kanal__pocet { color: var(--paper); border-color: rgba(255, 255, 255, .4); }
 
 /* Služby -------------------------------------------------------------- */
 .vyzva {
