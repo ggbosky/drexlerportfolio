@@ -574,43 +574,42 @@
 .formular label {
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  font-size: .75rem;
+  gap: 8px;
+  font-size: .875rem;
   font-weight: 600;
-  letter-spacing: .08em;
-  text-transform: uppercase;
-  color: var(--ink-soft);
+  color: var(--ink);
 }
 
 .formular .siroke { grid-column: 1 / -1; }
 
-/* Pole jako linka k podpisu, ne zaoblené krabičky. 16 px, aby iOS
-   při psaní nezvětšoval stránku. */
+/* Měkká pole s podkladem místo linek. 16 px, aby iOS při psaní
+   nezvětšoval stránku. */
 .formular input,
 .formular textarea {
   font: inherit;
   font-size: 16px;
-  font-weight: 500;
-  letter-spacing: normal;
-  text-transform: none;
+  font-weight: 400;
   color: var(--ink);
-  padding: 10px 0;
-  border: 0;
-  border-bottom: 1.5px solid var(--ink);
-  border-radius: 0;
-  background: transparent;
+  padding: 15px 18px;
+  border: 1.5px solid transparent;
+  border-radius: 16px;
+  background: var(--bone);
   resize: vertical;
-  transition: border-color .25s ease;
+  transition: border-color .25s ease, background-color .25s ease;
 }
+
+.formular input:hover,
+.formular textarea:hover { background: #e3dccf; }
 
 .formular input:focus,
 .formular textarea:focus {
   outline: none;
-  border-bottom-color: var(--red-600);
+  border-color: var(--red-600);
+  background: #fbf9f5;
 }
 
 .formular input::placeholder,
-.formular textarea::placeholder { color: #857b70; font-weight: 400; }
+.formular textarea::placeholder { color: #857b70; }
 
 .btn--tmavy {
   grid-column: 1 / -1;
@@ -625,70 +624,96 @@
 
 .btn--tmavy:hover { background: var(--red-600); }
 
+/* Vizitka: tmavá zaoblená karta, kontakty jako dlaždice. */
 .vizitka {
   position: sticky;
   top: calc(var(--nav-top) + var(--nav-h) + 16px);
-  padding-top: 18px;
-  border-top: 2px solid var(--ink);
+  padding: clamp(24px, 2.6vw, 36px);
+  border-radius: 28px;
+  background: var(--ink);
+  color: var(--paper);
 }
 
 .vizitka__jmeno {
   margin: 0;
   font-family: var(--display);
   font-weight: 800;
-  font-size: clamp(2.25rem, 3.4vw, 3rem);
+  font-size: clamp(2rem, 3vw, 2.75rem);
   line-height: 1;
   text-transform: uppercase;
 }
 
 .vizitka__role {
   margin: 8px 0 0;
-  font-size: .75rem;
-  font-weight: 600;
-  letter-spacing: .08em;
-  text-transform: uppercase;
-  color: var(--red-600);
+  font-size: .9375rem;
+  color: rgba(243, 239, 232, .65);
 }
 
-.spojeni { margin: 28px 0 0; }
+.spojeni {
+  margin: 24px 0 0;
+  display: grid;
+  gap: 8px;
+}
 
 .spojeni div {
-  padding-block: 14px;
-  border-bottom: 1px solid var(--rule);
+  position: relative;
+  padding: 14px 44px 14px 18px;
+  border-radius: 16px;
+  background: rgba(243, 239, 232, .07);
+  transition: background-color .25s ease;
 }
 
-.spojeni div:first-child { border-top: 1px solid var(--rule); }
+/* Šipka vpravo; odkaz roztažený přes celou dlaždici. */
+.spojeni div::after {
+  content: "↗";
+  position: absolute;
+  top: 50%;
+  right: 18px;
+  translate: 0 -50%;
+  color: rgba(243, 239, 232, .5);
+  transition: color .25s ease, translate .25s ease;
+}
+
+.spojeni div:hover { background: var(--red-600); }
+.spojeni div:hover::after { color: var(--paper); translate: 3px calc(-50% - 3px); }
 
 .spojeni dt {
-  font-size: .75rem;
-  font-weight: 600;
-  letter-spacing: .08em;
-  text-transform: uppercase;
-  color: var(--ink-soft);
+  font-size: .8125rem;
+  color: rgba(243, 239, 232, .6);
 }
 
+.spojeni div:hover dt { color: rgba(243, 239, 232, .85); }
+
 .spojeni dd {
-  margin: 4px 0 0;
+  margin: 2px 0 0;
   font-size: 1.0625rem;
   font-weight: 600;
   overflow-wrap: anywhere;
 }
 
-.spojeni a {
-  text-decoration: underline;
-  text-decoration-color: transparent;
-  text-decoration-thickness: 1.5px;
-  text-underline-offset: 4px;
-  transition: color .25s ease, text-decoration-color .25s ease;
+.spojeni a::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
 }
-
-.spojeni a:hover { color: var(--red-600); text-decoration-color: currentColor; }
 
 .vizitka__stav {
   margin: 20px 0 0;
-  font-size: 1rem;
-  line-height: 1.45;
-  color: var(--ink-soft);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: .9375rem;
+  color: rgba(243, 239, 232, .8);
+}
+
+.vizitka__tecka {
+  flex-shrink: 0;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #3ccf7a;
+  box-shadow: 0 0 0 4px rgba(60, 207, 122, .18);
 }
 
 @media (max-width: 900px) {
