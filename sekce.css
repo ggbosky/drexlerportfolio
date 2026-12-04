@@ -1,4 +1,8 @@
-/* Zbytek stránky pod herem. Tokeny přicházejí ze styles.css. */
+/* Zbytek stránky pod herem. Tokeny a písma přicházejí ze styles.css.
+
+   Sekce jsou stavěné jako sportovní stránka novin: záhlaví s linkou
+   a číslem, titulky úzkým plakátovým písmem, úvodní věta kurzívou
+   serifu, obsah oddělený tenkými linkami místo karet a stínů. */
 
 /* Sekce -------------------------------------------------------------- */
 /* Obsah drží míru 1280 px a stojí na středu stránky, ale uvnitř zůstává
@@ -8,164 +12,108 @@
   padding-inline: max(var(--rail), calc((100% - 1280px) / 2));
 }
 
-.sekce { padding-block: clamp(64px, 11vh, 140px); }
+.sekce { padding-block: clamp(72px, 12vh, 150px); }
 
 .sekce--svetla { background: var(--paper); color: var(--ink); }
 .sekce--tmava  { background: var(--ink);   color: var(--paper); }
+.sekce--cervena { background: var(--red-600); color: var(--paper); }
 
-.sekce--cervena {
-  color: var(--paper);
-  background: linear-gradient(138deg, #5c0a0c 0%, #8f1016 42%, #b8161c 68%, #dc2a26 100%);
+/* Záhlaví sekce: tučná linka přes celou šířku, vlevo název, vpravo
+   číslo – jako rubrika v novinách. */
+.sekce__meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 0 0 clamp(36px, 6vh, 64px);
+  padding-top: 12px;
+  border-top: 2px solid currentColor;
+  font-size: .75rem;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
 }
 
 .sekce__hlava { max-width: 62ch; }
 
-.stitek {
-  margin: 0 0 14px;
-  font-size: 11.5px;
-  font-weight: 600;
-  letter-spacing: .16em;
-  text-transform: uppercase;
-  color: var(--red-600);
-}
-
-.sekce--tmava .stitek { color: var(--red-400); }
-.sekce--cervena .stitek { color: rgba(255, 255, 255, .72); }
-
 .sekce__nadpis {
   margin: 0;
-  font-family: var(--hero-face);
-  font-weight: 400;
-  font-size: clamp(34px, 4.6vw, 70px);
-  /* Anton sází háčky vysoko nad verzálku; při menším prokladu zasahují
-     do řádku nad sebou. */
-  line-height: 1.24;
-  letter-spacing: -.01em;
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: clamp(2.75rem, 6.2vw, 5.75rem);
+  /* Háčky nad verzálkami potřebují mezi řádky vzduch. */
+  line-height: 1.02;
+  letter-spacing: -.005em;
   text-transform: uppercase;
+  text-wrap: balance;
 }
 
 .sekce__lede {
-  margin: clamp(18px, 2.6vh, 30px) 0 0;
-  font-size: clamp(15px, 1.2vw, 18px);
-  line-height: 1.55;
+  margin: clamp(16px, 2.4vh, 24px) 0 0;
+  max-width: 38ch;
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(1.25rem, 1.9vw, 1.625rem);
+  line-height: 1.4;
   color: var(--ink-soft);
-  max-width: 54ch;
+  text-wrap: pretty;
 }
 
 .sekce--tmava .sekce__lede,
-.sekce--cervena .sekce__lede { color: rgba(255, 255, 255, .78); }
+.sekce--cervena .sekce__lede { color: rgba(243, 239, 232, .8); }
 
-/* Obory ------------------------------------------------------------- */
-/* Dlaždice s prosvítající prací: v klidu ztlumená černobílá, pod kurzorem
-   se rozsvítí, zbarví a vysune popis. */
+/* O mně: obory jako rejstřík ------------------------------------------ */
 .obory {
-  margin: clamp(24px, 3.5vh, 44px) 0 0;
+  margin: clamp(40px, 7vh, 80px) 0 0;
   padding: 0;
   list-style: none;
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: clamp(10px, 1.2vw, 14px);
+  border-top: 1px solid var(--rule);
 }
 
 .obory li {
-  position: relative;
-  aspect-ratio: 16 / 9;
-  border-radius: 16px;
-  overflow: hidden;
-  background: var(--ink);
+  display: grid;
+  grid-template-columns: 4.5rem minmax(0, 1fr) minmax(0, 1.1fr);
+  align-items: baseline;
+  column-gap: 24px;
+  padding-block: clamp(16px, 2.6vh, 28px);
+  border-bottom: 1px solid var(--rule);
 }
 
-/* Fotky jsou z různých zdrojů, proto je sjednocuje černobílý základ
-   s červeným tónem. Při najetí se vrátí barva. */
-.obory img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 50% 40%;
-  filter: grayscale(1) contrast(1.12);
-  transform: scale(1.02);
-  transition: transform .7s cubic-bezier(.16, 1, .3, 1), filter .6s ease;
-}
-
-.obory li::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  background: linear-gradient(150deg, var(--red-500), var(--brick));
-  mix-blend-mode: multiply;
-  opacity: .66;
-  transition: opacity .6s ease;
-  pointer-events: none;
-}
-
-.obory li:hover img,
-.obory li:focus-within img { filter: none; }
-
-.obory li:hover::before,
-.obory li:focus-within::before { opacity: 0; }
-
-/* Clona drží jen spodní pruh, kde sedí popisek. Přes celou dlaždici by
-   zase zhasla fotku. */
-.obory li::after {
-  content: "";
-  position: absolute;
-  z-index: 1;
-  inset: auto 0 0 0;
-  height: 62%;
-  background: linear-gradient(to top,
-    rgba(10, 7, 5, .82) 0%,
-    rgba(10, 7, 5, .58) 38%,
-    rgba(10, 7, 5, .22) 72%,
-    rgba(10, 7, 5, 0) 100%);
-}
-
-.obory__text {
-  position: relative;
-  z-index: 2;
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  padding: clamp(16px, 1.6vw, 22px);
-  color: var(--paper);
+.obory__cislo {
+  font-size: .8125rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--red-600);
 }
 
 .obory h3 {
-  margin: 0 0 7px;
-  text-shadow: 0 2px 10px rgba(0, 0, 0, .55);
-  font-family: var(--hero-face);
-  font-weight: 400;
-  font-size: clamp(21px, 2.2vw, 32px);
-  line-height: 1;
-  text-transform: uppercase;
-}
-
-/* Popis se rozbaluje přes grid-template-rows (0fr na 1fr). Animovat
-   max-height by znamenalo přepočítávat layout na každém snímku. */
-.obory__popis {
-  display: grid;
-  grid-template-rows: 0fr;
-  opacity: 0;
-  transition: grid-template-rows .5s cubic-bezier(.16, 1, .3, 1), opacity .4s;
-}
-
-.obory__popis > p {
   margin: 0;
-  overflow: hidden;
-  font-size: 13.5px;
-  line-height: 1.45;
-  color: rgba(255, 255, 255, .92);
-  text-shadow: 0 1px 8px rgba(0, 0, 0, .6);
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: clamp(2.25rem, 5vw, 4.5rem);
+  line-height: .95;
+  text-transform: uppercase;
+  transition: color .3s ease, transform .5s cubic-bezier(.16, 1, .3, 1);
 }
 
-.obory li:hover img,
-.obory li:focus-within img { transform: scale(1.07); }
+.obory p {
+  margin: 0;
+  max-width: 40ch;
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
 
-.obory li:hover .obory__popis,
-.obory li:focus-within .obory__popis { grid-template-rows: 1fr; opacity: 1; }
+.obory li:hover h3 { color: var(--red-600); transform: translateX(10px); }
+
+@media (max-width: 720px) {
+  .obory li {
+    grid-template-columns: 2.75rem minmax(0, 1fr);
+    row-gap: 6px;
+  }
+  .obory p { grid-column: 2; }
+}
 
 /* Časová osa --------------------------------------------------------- */
 /* Roky stojí vlevo, popisy vpravo, mezi nimi linka. Při scrollu se linka
@@ -233,8 +181,9 @@
 }
 
 .osa__rok {
-  font-family: var(--hero-face);
-  font-size: clamp(26px, 3.2vw, 46px);
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: clamp(1.75rem, 3.4vw, 3rem);
   line-height: .95;
   letter-spacing: .01em;
   text-align: right;
@@ -255,14 +204,14 @@
 
 .osa h3 {
   margin: 0 0 6px;
-  font-size: clamp(20px, 1.9vw, 26px);
+  font-size: clamp(1.25rem, 1.9vw, 1.625rem);
   font-weight: 600;
   letter-spacing: -.01em;
 }
 
 .osa p {
   margin: 0;
-  font-size: 15px;
+  font-size: .9375rem;
   line-height: 1.55;
   color: rgba(255, 255, 255, .66);
   max-width: 58ch;
@@ -288,7 +237,7 @@
     row-gap: 6px;
     padding-left: 38px;
   }
-  .osa__rok { text-align: left; font-size: 24px; }
+  .osa__rok { text-align: left; font-size: 1.75rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -296,151 +245,45 @@
   .osa li::before, .osa__rok { transition: none; }
 }
 
-/* Projekty ----------------------------------------------------------- */
-.tagy {
-  margin: clamp(20px, 3vh, 30px) 0 0;
-  padding: 0;
-  list-style: none;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
 
-.tagy li {
-  padding: 7px 14px;
-  border: 1px solid #ddd6cd;
-  border-radius: 999px;
-  font-size: 11.5px;
-  font-weight: 600;
-  letter-spacing: .1em;
-  text-transform: uppercase;
-  color: var(--ink-soft);
-}
-
-.tagy li:first-child {
-  border-color: transparent;
-  background: var(--red-600);
-  color: var(--paper);
-}
-
-
-
-
-/* Patička ------------------------------------------------------------ */
-.paticka {
-  display: grid;
-  gap: 10px;
-  padding-block: clamp(48px, 8vh, 90px) clamp(30px, 5vh, 48px);
-  background: var(--ink);
-  color: var(--paper);
-}
-
-.paticka__jmeno {
-  margin: 0;
-  font-family: var(--hero-face);
-  font-size: clamp(38px, 8vw, 110px);
-  line-height: .92;
-  text-transform: uppercase;
-}
-
-.paticka__role {
-  margin: 0;
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: .14em;
-  text-transform: uppercase;
-  color: rgba(255, 255, 255, .55);
-}
-
-.paticka__site {
-  margin-top: clamp(20px, 3vh, 34px);
-  display: flex;
-  gap: 22px;
-  font-size: 14px;
-}
-
-.paticka__site a {
-  padding-bottom: 3px;
-  border-bottom: 1px solid rgba(255, 255, 255, .3);
-  transition: border-color .3s;
-}
-
-.paticka__site a:hover { border-color: var(--red-400); }
-
-.paticka__copy {
-  margin: clamp(18px, 3vh, 30px) 0 0;
-  font-size: 12px;
-  color: rgba(255, 255, 255, .4);
-}
-
-/* Nájezd při scrollu -------------------------------------------------- */
-/* Nájezd: prolnutí se zdvihem. --nastup nastavuje JS sousedům ve stejné
-   skupině, takže nastupují po sobě, ne naráz. */
-.najede {
-  --nastup: 0ms;
-  opacity: 0;
-  transform: translateY(26px);
-  transition: opacity .8s cubic-bezier(.16, 1, .3, 1) var(--nastup),
-              transform .8s cubic-bezier(.16, 1, .3, 1) var(--nastup);
-}
-
-.najede.je-videt { opacity: 1; transform: none; }
-
-/* Nadpis se odhrne maskou zleva doprava. */
-.odhrne {
-  clip-path: inset(0 100% -0.25em 0);
-  transition: clip-path 1s cubic-bezier(.16, 1, .3, 1);
-}
-
-.odhrne.je-videt { clip-path: inset(0 0 -0.25em 0); }
-
-@media (max-width: 1040px) {
-  .obory { grid-template-columns: repeat(2, 1fr); }
-}
-
-@media (hover: none) {
-  /* Na dotyku není co najet, takže je popis vidět rovnou. */
-  .obory__popis { grid-template-rows: 1fr; opacity: 1; }
-}
-
-@media (max-width: 720px) {
-  .obory { grid-template-columns: 1fr; }
-  .formular { grid-template-columns: 1fr; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .najede { opacity: 1; transform: none; transition: none; }
-  .odhrne { clip-path: none; transition: none; }
-}
+.cesta { margin-top: clamp(40px, 6vh, 72px); }
 
 /* Portfolio ----------------------------------------------------------- */
 .blok {
-  margin-top: clamp(52px, 9vh, 110px);
+  margin-top: clamp(64px, 11vh, 130px);
   /* Při skoku z menu nesmí začátek bloku zajet pod pevnou lištu. */
   scroll-margin-top: calc(var(--nav-top) + var(--nav-h) + 12px);
 }
 
 /* Popis stojí pod nadpisem, ne vedle něj: vedle by každý začínal jinde,
    podle toho, jak dlouhý je nadpis. */
-.blok__hlava {
-  margin-bottom: clamp(18px, 2.6vh, 30px);
+.blok__hlava { margin-bottom: clamp(20px, 3vh, 32px); }
+
+.blok__druh,
+.mrizka__kanal {
+  margin: 0 0 10px;
+  font-size: .75rem;
+  font-weight: 600;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
 }
 
 .blok__hlava h3 {
   margin: 0;
-  font-family: var(--hero-face);
-  font-weight: 400;
-  font-size: clamp(26px, 3vw, 44px);
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: clamp(2rem, 3.6vw, 3.25rem);
   line-height: 1;
   text-transform: uppercase;
 }
 
-.blok__hlava p {
-  margin: 10px 0 0;
-  font-size: 14.5px;
-  line-height: 1.55;
+.blok__hlava p:not(.blok__druh) {
+  margin: 12px 0 0;
+  max-width: 60ch;
+  line-height: 1.6;
   color: var(--ink-soft);
-  max-width: 58ch;
+  text-wrap: pretty;
 }
 
 /* Společný vzhled dlaždic napříč mřížkami. */
@@ -450,7 +293,7 @@
   position: relative;
   margin: 0;
   overflow: hidden;
-  border-radius: 16px;
+  border-radius: 4px;
   background: var(--bone);
 }
 
@@ -471,9 +314,9 @@
    jednoho příspěvku, s hlavičkou účtu nahoře a lištou ikon dole. */
 .post {
   padding: clamp(12px, 1.4vw, 18px);
-  border: 1px solid #e7e1da;
-  border-radius: 24px;
-  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  background: #fffdf9;
   box-shadow: 0 24px 60px -30px rgba(22, 18, 15, .28);
 }
 
@@ -488,7 +331,7 @@
   width: 40px;
   height: 40px;
   border-radius: 50%;
-  box-shadow: 0 0 0 2px var(--paper), 0 0 0 4px var(--red-500);
+  box-shadow: 0 0 0 2px #fffdf9, 0 0 0 4px var(--red-500);
 }
 
 /* Hlavička vede na profil Deníku Hokeje na Instagramu. */
@@ -542,7 +385,7 @@
 .post__snimky {
   display: grid;
   gap: 4px;
-  border-radius: 14px;
+  border-radius: 3px;
   overflow: hidden;
 }
 
@@ -585,6 +428,7 @@
 .post__pata svg { width: 24px; height: 24px; }
 .post__pata .post__ulozit { margin-left: auto; }
 
+
 /* 3. Pravidelná mřížka pro náhledy, které jsou samy o sobě obrazovky. */
 .mrizka {
   display: grid;
@@ -594,19 +438,9 @@
 
 .mrizka figure { aspect-ratio: 16 / 9; }
 
-/* Popisek kanálu nad každou mřížkou náhledů. */
-.mrizka__kanal {
-  margin: 0 0 12px;
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: .14em;
-  text-transform: uppercase;
-  color: var(--ink-soft);
-}
+.mrizka + .mrizka__kanal { margin-top: clamp(32px, 5vh, 48px); }
 
-.mrizka + .mrizka__kanal { margin-top: clamp(28px, 4vh, 44px); }
-
-/* 4. Loga: průhledná, každé ve stejně velkém čtverci přímo na papíře. */
+/* 4. Loga: průhledná, každé ve stejně velkém poli přímo na papíře. */
 .znacky {
   display: grid;
   gap: clamp(16px, 3vw, 48px);
@@ -646,59 +480,165 @@
   .post__snimky img, .mrizka img, .znacky img { transition: none; }
 }
 
+/* Kanál Deníku Hokeje: avatar vedle nadpisu a odkaz na YouTube. */
+.kanal {
+  display: flex;
+  align-items: center;
+  gap: clamp(14px, 1.6vw, 22px);
+}
+
+.kanal__avatar {
+  flex-shrink: 0;
+  width: clamp(64px, 6.4vw, 96px);
+  height: clamp(64px, 6.4vw, 96px);
+  border-radius: 50%;
+  box-shadow: 0 0 0 3px var(--paper), 0 0 0 6px var(--red-500);
+}
+
+.kanal__odkaz {
+  margin-top: 22px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 18px 10px 14px;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  background: transparent;
+  font-size: 14px;
+  font-weight: 600;
+  transition: background-color .3s ease, border-color .3s ease, color .3s ease;
+}
+
+.kanal__odkaz svg { width: 22px; height: 22px; color: var(--red-600); transition: color .3s ease; }
+
+.kanal__pocet {
+  padding-left: 10px;
+  border-left: 1px solid var(--rule);
+  font-weight: 500;
+  color: var(--ink-soft);
+  transition: color .3s ease, border-color .3s ease;
+}
+
+.kanal__odkaz:hover { background: var(--red-600); border-color: var(--red-600); color: var(--paper); }
+
+.kanal__odkaz:hover svg,
+.kanal__odkaz:hover .kanal__pocet { color: var(--paper); border-color: rgba(255, 255, 255, .4); }
+
+/* Služby -------------------------------------------------------------- */
+.vyzva {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
+  gap: clamp(32px, 6vw, 96px);
+  align-items: end;
+}
+
+/* Obory bez ikon: tučný název a krátké upřesnění, oddělené linkou. */
+.disciplin {
+  margin: clamp(32px, 5vh, 48px) 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 24px;
+}
+
+.disciplin li {
+  padding-block: 12px;
+  border-top: 1px solid rgba(243, 239, 232, .35);
+  font-size: .9375rem;
+  line-height: 1.4;
+  color: rgba(243, 239, 232, .8);
+}
+
+.disciplin b {
+  display: block;
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: 1.625rem;
+  line-height: 1.05;
+  text-transform: uppercase;
+  color: var(--paper);
+}
+
+.btn--svetly {
+  margin-top: clamp(28px, 4vh, 44px);
+  background: var(--paper);
+  color: var(--red-700);
+}
+
+.vyzva__foto { margin: 0; }
+
+/* Snímek je nagradovaný do oranžova, na červené by se tloukl;
+   černobíle působí jako novinová fotka. */
+.vyzva__foto img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: 4px;
+  filter: grayscale(1) contrast(1.08);
+}
+
+@media (max-width: 900px) {
+  .vyzva { grid-template-columns: 1fr; }
+  .vyzva__foto { max-width: 420px; }
+}
+
 /* Kontakt ------------------------------------------------------------- */
 .kontakt {
-  margin-top: clamp(40px, 6vh, 74px);
   display: grid;
-  gap: clamp(28px, 3.4vw, 52px);
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr);
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, .9fr);
+  gap: clamp(40px, 7vw, 112px);
   align-items: start;
 }
 
 .formular {
+  margin-top: clamp(36px, 6vh, 56px);
   display: grid;
-  gap: clamp(14px, 2vw, 22px);
+  gap: clamp(22px, 3vh, 32px) clamp(20px, 3vw, 32px);
   grid-template-columns: repeat(2, 1fr);
 }
 
 .formular label {
   display: flex;
   flex-direction: column;
-  gap: 9px;
-  font-size: 11.5px;
+  gap: 6px;
+  font-size: .75rem;
   font-weight: 600;
-  letter-spacing: .12em;
+  letter-spacing: .08em;
   text-transform: uppercase;
   color: var(--ink-soft);
 }
 
 .formular .siroke { grid-column: 1 / -1; }
 
+/* Pole jako linka k podpisu, ne zaoblené krabičky. 16 px, aby iOS
+   při psaní nezvětšoval stránku. */
 .formular input,
 .formular textarea {
   font: inherit;
-  font-size: 15px;
+  font-size: 16px;
+  font-weight: 500;
   letter-spacing: normal;
   text-transform: none;
   color: var(--ink);
-  padding: 14px 16px;
-  border: 1px solid #ded7ce;
-  border-radius: 12px;
-  background: var(--paper);
+  padding: 10px 0;
+  border: 0;
+  border-bottom: 1.5px solid var(--ink);
+  border-radius: 0;
+  background: transparent;
   resize: vertical;
-  transition: border-color .3s;
+  transition: border-color .25s ease;
 }
 
 .formular input:focus,
 .formular textarea:focus {
   outline: none;
-  border-color: var(--red-600);
-  box-shadow: 0 0 0 3px rgba(200, 25, 31, .16);
+  border-bottom-color: var(--red-600);
 }
 
-/* Placeholder musí projít kontrastem stejně jako zbytek textu. */
 .formular input::placeholder,
-.formular textarea::placeholder { color: #8a7f74; }
+.formular textarea::placeholder { color: #857b70; font-weight: 400; }
 
 .btn--tmavy {
   grid-column: 1 / -1;
@@ -713,406 +653,163 @@
 
 .btn--tmavy:hover { background: var(--red-600); }
 
-/* Vizitka je vytažená nad formulář až k textu pod nadpisem, aby pravý
-   sloupec nezačínal opticky o půl obrazovky níž než levý. */
 .vizitka {
-  margin-top: calc(-1 * clamp(150px, 27vh, 320px));
-  padding: clamp(24px, 3vw, 38px);
-  border-radius: 20px;
-  background: var(--bone);
+  position: sticky;
+  top: calc(var(--nav-top) + var(--nav-h) + 16px);
+  padding-top: 18px;
+  border-top: 2px solid var(--ink);
 }
 
 .vizitka__jmeno {
   margin: 0;
-  font-family: var(--hero-face);
-  font-size: clamp(26px, 2.6vw, 38px);
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: clamp(2.25rem, 3.4vw, 3rem);
   line-height: 1;
   text-transform: uppercase;
 }
 
 .vizitka__role {
   margin: 8px 0 0;
-  font-size: 13px;
+  font-size: .75rem;
   font-weight: 600;
   letter-spacing: .08em;
   text-transform: uppercase;
   color: var(--red-600);
 }
 
-.spojeni {
-  margin: clamp(22px, 3.4vh, 34px) 0 0;
-  padding: 0;
-  list-style: none;
-  display: grid;
-  gap: clamp(14px, 2vh, 20px);
+.spojeni { margin: 28px 0 0; }
+
+.spojeni div {
+  padding-block: 14px;
+  border-bottom: 1px solid var(--rule);
 }
 
-.spojeni li {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  grid-template-rows: auto auto;
-  column-gap: 14px;
-  align-items: center;
-}
+.spojeni div:first-child { border-top: 1px solid var(--rule); }
 
-.spojeni__ikona {
-  grid-row: span 2;
-  display: grid;
-  place-content: center;
-  width: 42px;
-  height: 42px;
-  border-radius: 12px;
-  background: var(--paper);
-  color: var(--red-600);
-}
-
-.spojeni__ikona svg { width: 20px; height: 20px; }
-
-.spojeni__co {
-  font-size: 11px;
+.spojeni dt {
+  font-size: .75rem;
   font-weight: 600;
-  letter-spacing: .1em;
+  letter-spacing: .08em;
   text-transform: uppercase;
   color: var(--ink-soft);
 }
 
-.spojeni__hodnota {
-  font-size: 15px;
+.spojeni dd {
+  margin: 4px 0 0;
+  font-size: 1.0625rem;
   font-weight: 600;
-  color: var(--ink);
-  border-bottom: 1px solid transparent;
-  justify-self: start;
-  transition: border-color .3s;
+  overflow-wrap: anywhere;
 }
 
-.spojeni__hodnota:hover { border-color: var(--red-600); }
+.spojeni a {
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 4px;
+  transition: color .25s ease, text-decoration-color .25s ease;
+}
+
+.spojeni a:hover { color: var(--red-600); text-decoration-color: currentColor; }
 
 .vizitka__stav {
-  margin: clamp(22px, 3.4vh, 32px) 0 0;
-  padding-top: clamp(16px, 2.4vh, 22px);
-  border-top: 1px solid #ddd6cd;
-  font-size: 13.5px;
-  line-height: 1.5;
+  margin: 20px 0 0;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 1.125rem;
+  line-height: 1.45;
   color: var(--ink-soft);
 }
 
-@media (max-width: 980px) {
+@media (max-width: 900px) {
   .kontakt { grid-template-columns: 1fr; }
-  /* Vytažení vizitky nahoru dává smysl jen vedle formuláře; pod ním by ho
-     překrylo. */
-  .vizitka { margin-top: 0; }
+  .vizitka { position: static; }
 }
 
 @media (max-width: 560px) {
   .formular { grid-template-columns: 1fr; }
 }
 
-
-/* Přístupnost ---------------------------------------------------------- */
-/* Viditelné zaměření na všem, co jde ovládat klávesnicí. */
-a:focus-visible,
-button:focus-visible,
-input:focus-visible,
-textarea:focus-visible,
-[tabindex]:focus-visible {
-  outline: 2px solid var(--red-500);
-  outline-offset: 3px;
-  border-radius: 6px;
-}
-
-.sekce--tmava a:focus-visible,
-.sekce--cervena a:focus-visible,
-.paticka a:focus-visible,
-.blok--tmavy a:focus-visible { outline-color: var(--paper); }
-
-/* Bez zpoždění dvojitým ťuknutím na dotykových zařízeních. */
-a, button, input, textarea { touch-action: manipulation; }
-
-/* Portréty v sekcích --------------------------------------------------- */
-/* Snímek stojí vedle nadpisu, ne vedle mřížky: mřížka by se po něm natáhla
-   do výšky a buňky by zely prázdnotou. */
-.predstaveni {
+/* Patička ------------------------------------------------------------- */
+.paticka {
   display: grid;
-  gap: clamp(24px, 3vw, 52px);
-  grid-template-columns: minmax(0, 1fr) minmax(0, 200px);
-  align-items: center;
-}
-
-.predstaveni .sekce__hlava { max-width: none; }
-
-/* Mírný ořez na 3:4 místo plných 9:16: jinak snímek sám vytlačí sekci
-   přes celou obrazovku. Těžiště je na obličeji, takže se neuřízne. */
-.predstaveni__foto img {
-  aspect-ratio: 3 / 4;
-  object-fit: cover;
-  object-position: 50% 26%;
-}
-
-
-.cesta { margin-top: clamp(40px, 6vh, 72px); }
-
-@media (max-width: 900px) {
-  .vyzva { grid-template-columns: 1fr; }
-}
-
-
-/* Červené dosvity ----------------------------------------------------- */
-/* Hero je červené; světlé sekce po něm nesou jeho ozvěnu jako měkké
-   záře u okrajů. Leží pod obsahem a nereagují na myš. */
-.sekce--svetla {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-}
-
-.sekce--svetla::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  pointer-events: none;
-  width: 62vw;
-  height: 62vw;
-  max-width: 900px;
-  max-height: 900px;
-  border-radius: 50%;
-  background: radial-gradient(circle,
-    rgba(214, 30, 36, .40) 0%,
-    rgba(214, 30, 36, .18) 40%,
-    rgba(214, 30, 36, 0) 72%);
-}
-
-#o-mne::before { top: -26%; right: -12%; }
-#prace::before { bottom: -20%; left: -18%; }
-
-#kontakt::before {
-  top: 50%;
-  right: -16%;
-  transform: translateY(-50%);
-  background: radial-gradient(circle,
-    rgba(235, 52, 44, .42) 0%,
-    rgba(214, 30, 36, .20) 44%,
-    rgba(214, 30, 36, 0) 72%);
-}
-
-/* Druhý, menší dosvit na opačné straně, ať pozadí nepůsobí jednostranně. */
-#prace::after,
-#kontakt::after {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  pointer-events: none;
-  width: 34vw;
-  height: 34vw;
-  max-width: 480px;
-  max-height: 480px;
-  border-radius: 50%;
-  background: radial-gradient(circle,
-    rgba(168, 47, 7, .30) 0%,
-    rgba(168, 47, 7, 0) 70%);
-}
-
-#prace::after { top: -8%; right: -6%; }
-#kontakt::after { bottom: -14%; left: -10%; }
-
-/* Tmavá sekce dostane jen náznak u horní hrany, aby navázala na hero. */
-.sekce--tmava {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-}
-
-/* Záře u horní hrany. Gradient musí doznít uvnitř boxu, jinak se na jeho
-   okraji objeví ostrý vodorovný řez. */
-.sekce--tmava::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  pointer-events: none;
-  inset: 0;
-  background: radial-gradient(68% 46% at 74% 0%,
-    rgba(214, 30, 36, .42) 0%,
-    rgba(214, 30, 36, .16) 40%,
-    rgba(214, 30, 36, 0) 72%);
-}
-
-@media (prefers-reduced-transparency: reduce) {
-  .sekce--svetla::before,
-  .sekce--svetla::after,
-  .sekce--tmava::before { display: none; }
-}
-
-/* Závěrečná výzva ------------------------------------------------------ */
-.vyzva {
-  display: grid;
-  gap: clamp(30px, 4vw, 68px);
-  grid-template-columns: minmax(0, .92fr) minmax(0, 1fr);
-  align-items: center;
-}
-
-.vyzva .sekce__nadpis { text-wrap: balance; }
-.vyzva .sekce__lede { max-width: 42ch; }
-
-.btn--svetly {
-  margin-top: clamp(24px, 3.6vh, 40px);
-  background: var(--paper);
-  color: var(--red-700);
-}
-
-/* Obory stojí kolem portrétu: tři vlevo, tři vpravo. */
-.schema {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr) minmax(0, 1fr);
-  gap: clamp(12px, 1.6vw, 24px);
-  align-items: center;
-}
-
-.schema__sloupec {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  display: grid;
-  gap: clamp(12px, 1.6vh, 20px);
-}
-
-.schema__sloupec li {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  align-items: center;
-  column-gap: 14px;
-  row-gap: 2px;
-  padding: clamp(13px, 1.5vw, 18px) clamp(14px, 1.4vw, 18px);
-  border: 1px solid rgba(255, 255, 255, .26);
-  border-radius: 16px;
-  background: rgba(124, 28, 6, .26);
-  transition: background .35s, border-color .35s, transform .35s cubic-bezier(.2, .8, .2, 1);
-}
-
-.schema__sloupec li:hover {
-  background: rgba(124, 28, 6, .44);
-  border-color: rgba(255, 255, 255, .5);
-  transform: translateY(-3px);
-}
-
-.schema__ikona {
-  grid-row: span 2;
-  align-self: center;
-  display: grid;
-  place-content: center;
-  color: rgba(255, 255, 255, .82);
-  transition: color .35s, transform .35s cubic-bezier(.2, .8, .2, 1);
-}
-
-.schema__ikona svg { width: 27px; height: 27px; }
-
-.schema__sloupec li:hover .schema__ikona {
+  gap: 12px;
+  padding-block: clamp(56px, 9vh, 100px) clamp(30px, 5vh, 48px);
+  background: var(--ink);
   color: var(--paper);
-  transform: scale(1.08);
 }
 
-.schema__jmeno {
-  align-self: end;
-  font-family: var(--hero-face);
-  font-size: clamp(15px, 1.3vw, 19px);
-  line-height: 1;
+.paticka__jmeno {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 900;
+  font-size: clamp(3.5rem, 13vw, 12rem);
+  line-height: .85;
   text-transform: uppercase;
 }
 
-.schema__popis {
-  align-self: start;
-  font-size: 11.5px;
-  line-height: 1.3;
-  color: rgba(255, 255, 255, .66);
-}
-
-/* Fotka v rámečku, ne výřez: vyříznout postavu z tohohle snímku čistě
-   nejde, hrany se třepí a trup končí ostrým řezem. */
-.schema__foto {
+.paticka__role {
   margin: 0;
-  overflow: hidden;
-  border-radius: 20px;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: clamp(1.125rem, 1.6vw, 1.375rem);
+  color: rgba(243, 239, 232, .7);
 }
 
-.schema__foto img {
-  display: block;
-  width: 100%;
-  height: clamp(300px, 42vh, 440px);
-  object-fit: cover;
-  object-position: 50% 26%;
+.paticka__site {
+  margin-top: clamp(20px, 3vh, 34px);
+  display: flex;
+  gap: 22px;
+  font-size: .875rem;
+  font-weight: 600;
 }
 
-/* Spojnice ke kartám: bez nich je to mřížka vedle fotky, ne schéma. */
-.schema__sloupec li { position: relative; }
-
-.schema__sloupec li::after {
-  content: "";
-  position: absolute;
-  top: 50%;
-  width: clamp(12px, 1.6vw, 24px);
-  height: 1px;
-  background: linear-gradient(to right,
-    rgba(255, 255, 255, .78), rgba(255, 255, 255, .18));
+.paticka__site a {
+  padding-bottom: 3px;
+  border-bottom: 1px solid rgba(243, 239, 232, .3);
+  transition: border-color .3s;
 }
 
-/* Uzel na konci spojnice, u portrétu. */
-.schema__sloupec li::before {
-  content: "";
-  position: absolute;
-  top: 50%;
-  width: 5px;
-  height: 5px;
-  margin-top: -2.5px;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, .78);
-  transition: transform .35s cubic-bezier(.2, .8, .2, 1), background .35s;
+.paticka__site a:hover { border-color: var(--red-400); }
+
+.paticka__copy {
+  margin: clamp(18px, 3vh, 30px) 0 0;
+  padding-top: 14px;
+  border-top: 1px solid rgba(243, 239, 232, .15);
+  font-size: .75rem;
+  color: rgba(243, 239, 232, .5);
 }
 
-.schema__sloupec:first-of-type li::after {
-  right: calc(-1 * clamp(12px, 1.6vw, 24px));
+/* Nájezd -------------------------------------------------------------- */
+/* Prolnutí se zdvihem. --nastup nastavuje JS sousedům ve stejné skupině,
+   aby nastupovali po sobě. */
+.najede {
+  --nastup: 0ms;
+  opacity: 0;
+  transform: translateY(26px);
+  transition: opacity .8s cubic-bezier(.16, 1, .3, 1) var(--nastup),
+              transform .8s cubic-bezier(.16, 1, .3, 1) var(--nastup);
 }
 
-.schema__sloupec:first-of-type li::before {
-  right: calc(-1 * clamp(12px, 1.6vw, 24px) - 3px);
+.najede.je-videt { opacity: 1; transform: none; }
+
+/* Nadpis se odhrne maskou zleva doprava. Maska přesahuje nahoru i dolů,
+   jinak by uřízla háčky a čárky nad verzálkami. */
+.odhrne {
+  clip-path: inset(-0.4em 100% -0.3em 0);
+  transition: clip-path 1s cubic-bezier(.16, 1, .3, 1);
 }
 
-.schema__sloupec:last-of-type li::after {
-  left: calc(-1 * clamp(12px, 1.6vw, 24px));
-  background: linear-gradient(to left,
-    rgba(255, 255, 255, .78), rgba(255, 255, 255, .18));
-}
-
-.schema__sloupec:last-of-type li::before {
-  left: calc(-1 * clamp(12px, 1.6vw, 24px) - 3px);
-}
-
-.schema__sloupec li:hover::before {
-  transform: scale(1.7);
-  background: var(--paper);
-}
-
-@media (max-width: 720px) {
-  /* Ve složeném rozvržení spojnice nikam nevedou. */
-  .schema__sloupec li::after,
-  .schema__sloupec li::before { display: none; }
-}
-
-@media (max-width: 1000px) {
-  .vyzva { grid-template-columns: 1fr; }
-}
-
-@media (max-width: 720px) {
-  /* Na úzkém displeji se schéma rozloží: snímek nahoře, obory pod ním. */
-  .schema { grid-template-columns: repeat(2, 1fr); }
-  .schema__foto { grid-column: span 2; order: -1; }
-  .schema__sloupec { gap: 10px; }
-}
+.odhrne.je-videt { clip-path: inset(-0.4em 0 -0.3em 0); }
 
 @media (prefers-reduced-motion: reduce) {
-  .schema__sloupec li { transition: none; }
-  .schema__sloupec li:hover { transform: none; }
+  .najede { opacity: 1; transform: none; transition: none; }
+  .odhrne { clip-path: none; transition: none; }
+  .obory h3 { transition: none; }
 }
 
-/* Stavy formuláře ------------------------------------------------------ */
-/* Past na roboty: člověk ji nevidí, skript ji vyplní. */
+/* Formulář: stavy ----------------------------------------------------- */
+/* Past na roboty: pole, které člověk nevidí. */
 .pastnabot {
   position: absolute;
   width: 1px;
@@ -1126,7 +823,7 @@ a, button, input, textarea { touch-action: manipulation; }
   grid-column: 1 / -1;
   margin: 0;
   min-height: 1.4em;
-  font-size: 14px;
+  font-size: .875rem;
   line-height: 1.5;
 }
 
@@ -1138,7 +835,6 @@ a, button, input, textarea { touch-action: manipulation; }
   cursor: progress;
 }
 
-/* Tlačítko při odesílání ------------------------------------------------ */
 /* Čip s ikonou ustoupí točícímu se kolečku, po odeslání fajfce. */
 .btn--pracuje .btn__ikona,
 .btn--hotovo .btn__ikona { display: none; }
@@ -1172,58 +868,21 @@ a, button, input, textarea { touch-action: manipulation; }
   .btn--pracuje::after { animation: none; }
 }
 
-
-/* Druh práce nad nadpisem bloku a čitelnější popis. */
-.blok__druh {
-  margin: 0 0 10px !important;
-  font-size: 12px !important;
-  font-weight: 600;
-  letter-spacing: .14em;
-  text-transform: uppercase;
-  color: var(--red-600) !important;
+/* Přístupnost --------------------------------------------------------- */
+/* Viditelné zaměření na všem, co jde ovládat klávesnicí. */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--red-500);
+  outline-offset: 3px;
+  border-radius: 2px;
 }
 
-.blok__hlava p { font-size: 16px; }
+.sekce--tmava a:focus-visible,
+.sekce--cervena a:focus-visible,
+.paticka a:focus-visible { outline-color: var(--paper); }
 
-/* Kanál Deníku Hokeje: avatar vedle nadpisu a odkaz na YouTube. */
-.kanal {
-  display: flex;
-  align-items: center;
-  gap: clamp(14px, 1.6vw, 22px);
-}
-
-.kanal__avatar {
-  flex-shrink: 0;
-  width: clamp(64px, 6.4vw, 96px);
-  height: clamp(64px, 6.4vw, 96px);
-  border-radius: 50%;
-  box-shadow: 0 0 0 3px var(--paper), 0 0 0 6px var(--red-500);
-}
-
-.kanal__odkaz {
-  margin-top: 22px;
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  padding: 10px 18px 10px 14px;
-  border: 1px solid #e2dbd2;
-  border-radius: 999px;
-  background: var(--paper);
-  font-size: 14px;
-  font-weight: 600;
-  transition: background-color .3s ease, border-color .3s ease, color .3s ease;
-}
-
-.kanal__odkaz svg { width: 22px; height: 22px; color: var(--red-600); transition: color .3s ease; }
-
-.kanal__pocet {
-  padding-left: 10px;
-  border-left: 1px solid #e2dbd2;
-  font-weight: 500;
-  color: var(--ink-soft);
-  transition: color .3s ease, border-color .3s ease;
-}
-
-.kanal__odkaz:hover { background: var(--red-600); border-color: var(--red-600); color: var(--paper); }
-.kanal__odkaz:hover svg,
-.kanal__odkaz:hover .kanal__pocet { color: var(--paper); border-color: rgba(255, 255, 255, .4); }
+/* Bez zpoždění dvojitým ťuknutím na dotykových zařízeních. */
+a, button, input, textarea { touch-action: manipulation; }

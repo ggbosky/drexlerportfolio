@@ -7,7 +7,7 @@
 <meta name="description" content="Měním nápady ve vizuály, zážitky a digitální produkty.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Libre+Franklin:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="sekce.css">
@@ -35,7 +35,6 @@
 <main>
 <section class="hero">
   <div class="hero__warm" aria-hidden="true"></div>
-  <div class="hero__rings" aria-hidden="true"></div>
   <div class="hero__panel" aria-hidden="true"></div>
 
   <img class="hero__portrait" src="assets/img/hero-charlie.png" alt="Karel Drexler">
@@ -58,6 +57,7 @@
 
 <!-- Kdo jsem --------------------------------------------------------- -->
 <section class="sekce sekce--svetla" id="o-mne">
+  <p class="sekce__meta" aria-hidden="true"><span>O mně</span><span>01</span></p>
   <header class="sekce__hlava">
     <h2 class="sekce__nadpis">Grafik, střihač<br>a vývojář.</h2>
     <p class="sekce__lede">
@@ -66,54 +66,20 @@
     </p>
   </header>
 
-  <ul class="obory">
-    <li>
-      <img src="assets/img/obory/design.webp" alt="" decoding="async">
-      <div class="obory__text">
-        <h3>Design</h3>
-        <div class="obory__popis"><p>Vizuální identita značky, tvorba a úprava brandingu.</p></div>
-      </div>
-    </li>
-    <li>
-      <img src="assets/img/obory/video.webp" alt="" decoding="async">
-      <div class="obory__text">
-        <h3>Video</h3>
-        <div class="obory__popis"><p>Střih, motion, produkce obsahu.</p></div>
-      </div>
-    </li>
-    <li>
-      <img src="assets/img/obory/web.webp" alt="" decoding="async">
-      <div class="obory__text">
-        <h3>Web</h3>
-        <div class="obory__popis"><p>Frontend, backend, UX/UI.</p></div>
-      </div>
-    </li>
-    <li>
-      <img src="assets/img/obory/ai.webp" alt="" decoding="async">
-      <div class="obory__text">
-        <h3>AI</h3>
-        <div class="obory__popis"><p>Automatizace a AI nástroje v praxi.</p></div>
-      </div>
-    </li>
-    <li>
-      <img src="assets/img/obory/marketing.webp" alt="" decoding="async">
-      <div class="obory__text">
-        <h3>Marketing</h3>
-        <div class="obory__popis"><p>Social media a obsahová strategie.</p></div>
-      </div>
-    </li>
-    <li>
-      <img src="assets/img/obory/podnikani.webp" alt="" decoding="async">
-      <div class="obory__text">
-        <h3>Podnikání</h3>
-        <div class="obory__popis"><p>Vlastní projekty a podnikání.</p></div>
-      </div>
-    </li>
-  </ul>
+  <!-- Obory jako rejstřík: číslo, název a jedna věta. -->
+  <ol class="obory">
+    <li><span class="obory__cislo">01</span><h3>Design</h3><p>Vizuální identita značky, tvorba a úprava brandingu.</p></li>
+    <li><span class="obory__cislo">02</span><h3>Video</h3><p>Střih, motion a produkce obsahu.</p></li>
+    <li><span class="obory__cislo">03</span><h3>Web</h3><p>Frontend, backend, UX a UI.</p></li>
+    <li><span class="obory__cislo">04</span><h3>AI</h3><p>Automatizace a AI nástroje v praxi.</p></li>
+    <li><span class="obory__cislo">05</span><h3>Marketing</h3><p>Sociální sítě a obsahová strategie.</p></li>
+    <li><span class="obory__cislo">06</span><h3>Podnikání</h3><p>Vlastní projekty a značky.</p></li>
+  </ol>
 </section>
 
 <!-- Časová osa ------------------------------------------------------- -->
 <section class="sekce sekce--tmava" id="cesta">
+  <p class="sekce__meta" aria-hidden="true"><span>Cesta</span><span>02</span></p>
   <header class="sekce__hlava">
     <h2 class="sekce__nadpis">Kudy jsem šel.</h2>
   </header>
@@ -126,7 +92,7 @@
       <p>Studium multimediální komunikace: design, video, média a technologie.</p></div></li>
     <li><span class="osa__rok">od 2023</span><div><h3>Deník Hokeje</h3>
       <p>Grafika / sociální sítě / video / žurnalistika.</p></div></li>
-    <li><span class="osa__rok">2025-2026</span><div><h3>DOQA</h3>
+    <li><span class="osa__rok">2025–2026</span><div><h3>DOQA</h3>
       <p>AI automatizace / weby / UX/UI / frontend / backend.</p></div></li>
     <li><span class="osa__rok">od 2026</span><div><h3>Offsidestore</h3>
       <p>Značka / e-commerce / social media / content.</p></div></li>
@@ -138,8 +104,8 @@
 
 <!-- Portfolio -------------------------------------------------------- -->
 <section class="sekce sekce--svetla" id="prace">
+  <p class="sekce__meta" aria-hidden="true"><span>Portfolio</span><span>03</span></p>
   <header class="sekce__hlava">
-    <p class="stitek">Portfolio</p>
     <div class="kanal">
       <img class="kanal__avatar" src="assets/img/prace/denik-hokeje-avatar.webp" alt="Logo kanálu Deník Hokeje" width="240" height="240" decoding="async">
       <h2 class="sekce__nadpis">Deník Hokeje</h2>
@@ -284,6 +250,7 @@
 
 <!-- Závěrečná výzva ------------------------------------------------- -->
 <section class="sekce sekce--cervena" id="sluzby">
+  <p class="sekce__meta" aria-hidden="true"><span>Služby</span><span>04</span></p>
   <div class="vyzva">
     <div class="vyzva__text">
       <h2 class="sekce__nadpis">Jeden člověk.<br>Víc disciplín.</h2>
@@ -291,121 +258,70 @@
         Odbavím celou zakázku od značky po hotový web. Bez předávání
         mezi třemi dodavateli.
       </p>
+      <ul class="disciplin">
+        <li><b>Design</b> značka a branding</li>
+        <li><b>Video</b> střih a motion</li>
+        <li><b>Web</b> frontend i backend</li>
+        <li><b>AI</b> automatizace v praxi</li>
+        <li><b>Marketing</b> sítě a obsah</li>
+        <li><b>Podnikání</b> vlastní projekty</li>
+      </ul>
       <a class="btn btn--svetly" href="#kontakt"><span>Napsat mi</span><span class="btn__ikona" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="m3 7 9 6 9-6"/></svg></span></a>
     </div>
 
-    <div class="schema">
-      <ul class="schema__sloupec">
-        <li>
-          <span class="schema__ikona" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21a9 9 0 1 1 0-18c4.97 0 9 3.58 9 8 0 1.06-.47 2.08-1.32 2.83-.84.75-1.99 1.17-3.18 1.17h-2a2 2 0 0 0-1 3.75A1.3 1.3 0 0 1 12 21"/><circle cx="7.5" cy="10.5" r=".6"/><circle cx="12" cy="7.5" r=".6"/><circle cx="16.5" cy="10.5" r=".6"/></svg>
-          </span>
-          <span class="schema__jmeno">Design</span>
-          <span class="schema__popis">Značka a branding</span>
-        </li>
-        <li>
-          <span class="schema__ikona" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m7 8-4 4 4 4"/><path d="m17 8 4 4-4 4"/><path d="M14 4l-4 16"/></svg>
-          </span>
-          <span class="schema__jmeno">Web</span>
-          <span class="schema__popis">Frontend i backend</span>
-        </li>
-        <li>
-          <span class="schema__ikona" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a3 3 0 0 1 0 6"/><path d="M10 8v11a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1v-3"/><path d="M12 8h0l5-3v14l-5-3H5a1 1 0 0 1-1-1v-6a1 1 0 0 1 1-1z"/></svg>
-          </span>
-          <span class="schema__jmeno">Marketing</span>
-          <span class="schema__popis">Sítě a obsah</span>
-        </li>
-      </ul>
-
-      <figure class="schema__foto">
-        <img src="assets/img/schema-foto.webp" alt="Karel Drexler" decoding="async">
-      </figure>
-
-      <ul class="schema__sloupec">
-        <li>
-          <span class="schema__ikona" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 10l4.55-2.28A1 1 0 0 1 21 8.62v6.76a1 1 0 0 1-1.45.9L15 14z"/><rect x="3" y="6" width="12" height="12" rx="2"/></svg>
-          </span>
-          <span class="schema__jmeno">Video</span>
-          <span class="schema__popis">Střih a motion</span>
-        </li>
-        <li>
-          <span class="schema__ikona" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="5" width="14" height="14" rx="1"/><rect x="9" y="9" width="6" height="6"/><path d="M3 10h2M3 14h2M19 10h2M19 14h2M10 3v2M14 3v2M10 19v2M14 19v2"/></svg>
-          </span>
-          <span class="schema__jmeno">AI</span>
-          <span class="schema__popis">Automatizace v praxi</span>
-        </li>
-        <li>
-          <span class="schema__ikona" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 13a20 20 0 0 0 18 0"/><path d="M12 12v.01"/></svg>
-          </span>
-          <span class="schema__jmeno">Podnikání</span>
-          <span class="schema__popis">Vlastní projekty</span>
-        </li>
-      </ul>
-    </div>
+    <figure class="vyzva__foto">
+      <img src="assets/img/schema-foto.webp" alt="Karel Drexler" decoding="async">
+    </figure>
   </div>
 </section>
 
 <!-- Kontakt ---------------------------------------------------------- -->
 <section class="sekce sekce--svetla" id="kontakt">
-  <header class="sekce__hlava">
-    <h2 class="sekce__nadpis">Pojďme vytvořit<br>něco nemožného.</h2>
-    <p class="sekce__lede">
-      Napište mi, co máte v hlavě. Ozvu se do dvou dnů a řekneme si,
-      jestli vám s tím umím pomoct.
-    </p>
-  </header>
-
+  <p class="sekce__meta" aria-hidden="true"><span>Kontakt</span><span>05</span></p>
   <div class="kontakt">
-    <!-- Zprávy chodí přes FormSubmit na drexleroutreach@gmail.com. Pole
-         „email“ se v doručené zprávě nastaví jako adresa pro odpověď. -->
-    <form class="formular" action="https://formsubmit.co/ajax/drexleroutreach@gmail.com" method="post" novalidate>
-      <input type="hidden" name="_subject" value="Nová zpráva z webu drexler.digital">
-      <input type="hidden" name="_template" value="table">
-      <input type="text" name="_honey" class="pastnabot" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <div class="kontakt__hlavni">
+      <header class="sekce__hlava">
+        <h2 class="sekce__nadpis">Pojďme vytvořit<br>něco nemožného.</h2>
+        <p class="sekce__lede">
+          Napište mi, co máte v hlavě. Ozvu se do dvou dnů a řekneme si,
+          jestli vám s tím umím pomoct.
+        </p>
+      </header>
 
-      <label>Jméno<input type="text" name="Jméno" placeholder="Jak vám mám říkat?" required></label>
-      <label>E-mail<input type="email" name="email" placeholder="kam se vám mám ozvat" required></label>
-      <label class="siroke">Co potřebujete?<textarea name="Zpráva" rows="5" placeholder="Pár vět stačí." required></textarea></label>
-      <button type="submit" class="btn btn--tmavy"><span data-klid="Odeslat">Odeslat</span><span class="btn__ikona" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14 21 3"/><path d="M21 3l-6.5 18a.55.55 0 0 1-1 0L10 14l-7-3.5a.55.55 0 0 1 0-1z"/></svg></span></button>
-  
-      <p class="hlaska" role="status" aria-live="polite"></p>
-    </form>
+      <!-- Zprávy chodí přes FormSubmit na drexleroutreach@gmail.com. Pole
+           „email“ se v doručené zprávě nastaví jako adresa pro odpověď. -->
+      <form class="formular" action="https://formsubmit.co/ajax/drexleroutreach@gmail.com" method="post" novalidate>
+        <input type="hidden" name="_subject" value="Nová zpráva z webu drexler.digital">
+        <input type="hidden" name="_template" value="table">
+        <input type="text" name="_honey" class="pastnabot" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+        <label>Jméno<input type="text" name="Jméno" placeholder="Jak vám mám říkat?" required></label>
+        <label>E-mail<input type="email" name="email" placeholder="kam se vám mám ozvat" required></label>
+        <label class="siroke">Co potřebujete?<textarea name="Zpráva" rows="5" placeholder="Pár vět stačí." required></textarea></label>
+        <button type="submit" class="btn btn--tmavy"><span data-klid="Odeslat">Odeslat</span><span class="btn__ikona" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14 21 3"/><path d="M21 3l-6.5 18a.55.55 0 0 1-1 0L10 14l-7-3.5a.55.55 0 0 1 0-1z"/></svg></span></button>
+
+        <p class="hlaska" role="status" aria-live="polite"></p>
+      </form>
+    </div>
 
     <aside class="vizitka">
       <p class="vizitka__jmeno">Karel Drexler</p>
       <p class="vizitka__role">Designér, střihač, vývojář</p>
 
-      <ul class="spojeni">
-        <li>
-          <span class="spojeni__ikona" aria-hidden="true">
-            <!-- Tabler Icons (MIT): mail -->
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="m3 7 9 6 9-6"/></svg>
-          </span>
-          <span class="spojeni__co">E-mail</span>
-          <a class="spojeni__hodnota" href="mailto:drexleroutreach@gmail.com">drexleroutreach@gmail.com</a>
-        </li>
-        <li>
-          <span class="spojeni__ikona" aria-hidden="true">
-            <!-- Tabler Icons (MIT): brand-instagram -->
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="4"/><circle cx="12" cy="12" r="3"/><path d="M16.5 7.5v.01"/></svg>
-          </span>
-          <span class="spojeni__co">Instagram</span>
-          <a class="spojeni__hodnota" href="https://www.instagram.com/k_drexler_/" target="_blank" rel="noopener">@k_drexler_</a>
-        </li>
-        <li>
-          <span class="spojeni__ikona" aria-hidden="true">
-            <!-- Tabler Icons (MIT): brand-linkedin -->
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 11v5M8 8v.01M12 16v-5M16 16v-3a2 2 0 0 0-4 0"/></svg>
-          </span>
-          <span class="spojeni__co">LinkedIn</span>
-          <a class="spojeni__hodnota" href="https://www.linkedin.com/in/karel-drexler-a0ab07300/" target="_blank" rel="noopener">Karel Drexler</a>
-        </li>
-      </ul>
+      <dl class="spojeni">
+        <div>
+          <dt>E-mail</dt>
+          <dd><a href="mailto:drexleroutreach@gmail.com">drexleroutreach@gmail.com</a></dd>
+        </div>
+        <div>
+          <dt>Instagram</dt>
+          <dd><a href="https://www.instagram.com/k_drexler_/" target="_blank" rel="noopener">@k_drexler_</a></dd>
+        </div>
+        <div>
+          <dt>LinkedIn</dt>
+          <dd><a href="https://www.linkedin.com/in/karel-drexler-a0ab07300/" target="_blank" rel="noopener">Karel Drexler</a></dd>
+        </div>
+      </dl>
 
       <p class="vizitka__stav">Právě beru zakázky na další čtvrtletí.</p>
     </aside>
@@ -431,7 +347,7 @@
 
 <footer class="paticka">
   <p class="paticka__jmeno">Karel Drexler</p>
-  <p class="paticka__role">Designér / Střihač / Vývojář / Podnikatel</p>
+  <p class="paticka__role">Designér, střihač, vývojář a podnikatel</p>
   <nav class="paticka__site">
     <a href="https://www.instagram.com/k_drexler_/" target="_blank" rel="noopener">Instagram</a>
     <a href="https://www.linkedin.com/in/karel-drexler-a0ab07300/" target="_blank" rel="noopener">LinkedIn</a>
