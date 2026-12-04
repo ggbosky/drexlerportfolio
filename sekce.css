@@ -448,49 +448,64 @@
   box-shadow: 0 0 0 3px var(--paper), 0 0 0 6px var(--red-500);
 }
 
+/* Fakta jako měkké dlaždice 2 × 2, ve stejném duchu jako kontakt. */
 .fakta {
   margin: 0;
-  border-top: 2px solid var(--ink);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
 }
 
 .fakta div {
-  display: grid;
-  grid-template-columns: 7.5rem minmax(0, 1fr);
-  gap: 16px;
-  align-items: baseline;
-  padding-block: 14px;
-  border-bottom: 1px solid var(--rule);
+  position: relative;
+  padding: 16px 20px 18px;
+  border-radius: 20px;
+  background: var(--bone);
+  transition: background-color .25s ease, color .25s ease;
 }
 
 .fakta dt {
-  font-size: .75rem;
-  font-weight: 600;
-  letter-spacing: .08em;
-  text-transform: uppercase;
+  font-size: .8125rem;
   color: var(--ink-soft);
+  transition: color .25s ease;
 }
 
 .fakta dd {
-  margin: 0;
+  margin: 6px 0 0;
   font-size: 1.0625rem;
   font-weight: 600;
-  line-height: 1.4;
+  line-height: 1.35;
 }
 
-.fakta a {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  text-decoration: underline;
-  text-decoration-color: var(--rule);
-  text-decoration-thickness: 1.5px;
-  text-underline-offset: 4px;
-  transition: color .25s ease, text-decoration-color .25s ease;
+/* Rok a počet odběratelů velkým písmem titulků. */
+.fakta dd.fakta__velke {
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: 2.25rem;
+  line-height: 1;
 }
 
-.fakta a svg { width: 14px; height: 14px; }
+/* Dlaždice s odkazem: klikací celá, se šipkou vpravo nahoře. */
+.fakta a::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
 
-.fakta a:hover { color: var(--red-600); text-decoration-color: currentColor; }
+.fakta div:has(a)::after {
+  content: "↗";
+  position: absolute;
+  top: 14px;
+  right: 18px;
+  color: var(--ink-soft);
+  transition: color .25s ease, translate .25s ease;
+}
+
+.fakta div:has(a):hover { background: var(--red-600); color: var(--paper); }
+.fakta div:has(a):hover dt,
+.fakta div:has(a):hover::after { color: var(--paper); }
+.fakta div:has(a):hover::after { translate: 3px -3px; }
 
 @media (max-width: 900px) {
   .projekt { grid-template-columns: 1fr; }
