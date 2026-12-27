@@ -21,10 +21,9 @@
   /* Navigace sedí stejně daleko od horní hrany jako bílá karta hera. */
   --nav-top: clamp(10px, 1.5vh, 18px);
 
-  /* Dvě písma jako na sportovní stránce novin: úzký plakátový grotesk
-     na titulky (Big Shoulders Display, stadionové tabule) a Franklin
-     na veškerý text. */
-  --display: 'Big Shoulders Display', 'Arial Narrow', sans-serif;
+  /* Dvě písma: Montserrat na titulky (stejný typ písma jako na
+     thumbnailech) a Franklin na veškerý text. */
+  --display: 'Montserrat', 'Helvetica Neue', Arial, sans-serif;
   --hero-face: var(--display);
   --text: 'Libre Franklin', 'Helvetica Neue', Arial, sans-serif;
 }
@@ -268,7 +267,7 @@ a { color: inherit; text-decoration: none; }
   /* Nadpis musí doběhnout dřív, než začne postava — jako v předloze. */
   font-size: clamp(92px, 17.3vw, 300px);
   line-height: .84;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.035em;
   text-transform: uppercase;
   /* Box na šířku textu, aby se maska níže vztahovala k písmenům. */
   width: fit-content;
@@ -289,7 +288,7 @@ a { color: inherit; text-decoration: none; }
   font-weight: 900;
   font-size: clamp(92px, 17.3vw, 300px);
   line-height: .84;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.035em;
   text-transform: uppercase;
   color: var(--ink);
   width: fit-content;
@@ -372,12 +371,12 @@ a { color: inherit; text-decoration: none; }
 /* Úzké obrazovky ----------------------------------------------------- */
 @media (max-width: 900px) {
   /* Na úzkém displeji: hero přesně na jednu obrazovku. Nahoře na
-     středu pod menu nadpis (TVOŘÍM plné, ZNAČKY obrysem), za ním jako na
+     středu pod menu nadpis (TVOŘÍM i ZNAČKY bíle), za ním jako na
      počítači hlava. Fotka je přes celou šířku displeje, čepicí zakryje
      spodek slova ZNAČKY a hrudník pod spodní hranou se ořízne. Tlačítko je
      dole na středu, vidět hned bez scrollování. */
   .hero {
-    --f: min(calc((100vw - 2 * var(--rail)) * .27), 150px);
+    --f: min(calc((100vw - 2 * var(--rail)) * .19), 110px);
     --nahore: calc(var(--nav-top) + var(--nav-h) + 6px + 1.9 * var(--f));
     grid-template-columns: 1fr;
     grid-template-rows: auto auto 1fr;
@@ -443,8 +442,9 @@ a { color: inherit; text-decoration: none; }
     z-index: 1;
     justify-self: center;
     margin: .02em 0 0;
-    color: transparent;
-    -webkit-text-stroke: 1.6px var(--paper);
+    /* Plné písmo: obrys Montserratu (proměnné písmo) by ukázal
+       překrývající se tahy uvnitř písmen. */
+    color: var(--paper);
     -webkit-mask-image: none;
     mask-image: none;
   }
@@ -498,7 +498,8 @@ a { color: inherit; text-decoration: none; }
     margin: 0;
     font-family: var(--hero-face);
     font-weight: 800;
-    font-size: clamp(44px, 14vw, 76px);
+    font-size: clamp(30px, 9vw, 48px);
+    letter-spacing: -0.02em;
     line-height: 1;
     color: var(--paper);
   }
